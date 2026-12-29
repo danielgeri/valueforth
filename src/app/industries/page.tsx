@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CheckCircle2 } from "lucide-react";
+import { Check } from "lucide-react";
 import { industriesData } from "@/data/content";
 import { CtaBand } from "@/components/CtaBand";
 
@@ -12,15 +12,19 @@ export const metadata: Metadata = {
 export default function IndustriesPage() {
   return (
     <>
-      <section className="border-b border-[#101828]/8 bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#087F5B]">
-            Industries
+      <section className="relative border-b border-[#E5E5E5] bg-white py-16 sm:py-24">
+        <div
+          aria-hidden="true"
+          className="bg-pg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,white_60%,transparent)]"
+        />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+            PACEGRO // INDUSTRIES
           </p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-[#101828] sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-5xl">
             Deep operating context across modern business models.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#475467] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#525252] sm:text-lg">
             Every business model has its own financial mechanics—from inventory
             working capital in e-commerce to deferred revenue in SaaS and
             utilization margins in professional services.
@@ -28,35 +32,34 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24">
+      <section className="bg-[#F6F6F7] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl space-y-6 px-6">
           {industriesData.map((industry, index) => (
             <article
               key={industry.id}
               id={industry.id}
-              className="scroll-mt-24 rounded-2xl border border-[#101828]/10 bg-white p-7 sm:p-10"
+              className="scroll-mt-24 border border-[#E5E5E5] bg-white p-7 sm:p-10"
             >
               <div className="grid gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-display text-xs font-semibold text-[#087F5B] tabular-nums">
+                  <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#737373]">
+                    <span className="text-[#0A0A0A] tabular-nums">
                       0{index + 1}
                     </span>
-                    <span className="rounded-md bg-[#F8F9FB] px-2.5 py-1 text-xs font-medium text-[#475467]">
-                      {industry.tag}
-                    </span>
+                    <span>/</span>
+                    <span>{industry.tag}</span>
                   </div>
-                  <h2 className="mt-4 font-display text-2xl font-semibold text-[#101828]">
+                  <h2 className="mt-4 font-display text-2xl font-semibold text-[#0A0A0A]">
                     {industry.title}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#475467] sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base">
                     {industry.summary}
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <div className="mt-6 flex flex-wrap gap-2">
                     {industry.focusMetrics.map((metric) => (
                       <span
                         key={metric}
-                        className="rounded-full border border-[#087F5B]/20 bg-[#ECFDF5]/60 px-3 py-1 text-xs font-medium text-[#087F5B]"
+                        className="border border-[#E5E5E5] bg-[#FAFAFA] px-2.5 py-1 font-mono text-[11px] text-[#0A0A0A]"
                       >
                         {metric}
                       </span>
@@ -64,19 +67,19 @@ export default function IndustriesPage() {
                   </div>
                 </div>
 
-                <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
-                  <div className="rounded-xl border border-[#101828]/8 bg-[#F8F9FB]/70 p-6">
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#101828]">
+                <div className="grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] sm:grid-cols-2 lg:col-span-7">
+                  <div className="bg-[#FAFAFA] p-6">
+                    <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0A0A0A]">
                       Common Challenges
                     </h3>
                     <ul className="mt-4 space-y-3">
                       {industry.challenges.map((challenge) => (
                         <li
                           key={challenge}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[#475467]"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[#525252]"
                         >
                           <span
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#667085]"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#737373]"
                             aria-hidden="true"
                           />
                           <span>{challenge}</span>
@@ -85,13 +88,13 @@ export default function IndustriesPage() {
                     </ul>
                   </div>
 
-                  <div className="rounded-xl border border-[#101828]/8 bg-[#F8F9FB]/70 p-6">
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#101828]">
-                      How Valueforth Helps
+                  <div className="bg-[#FAFAFA] p-6">
+                    <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0A0A0A]">
+                      How Pacegro Helps
                     </h3>
-                    <p className="mt-4 flex items-start gap-2.5 text-sm leading-relaxed text-[#475467]">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#087F5B]"
+                    <p className="mt-4 flex items-start gap-2.5 text-sm leading-relaxed text-[#525252]">
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#057A55]"
                         aria-hidden="true"
                       />
                       <span>{industry.howWeHelp}</span>

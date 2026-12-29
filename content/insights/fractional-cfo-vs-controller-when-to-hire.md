@@ -4,7 +4,7 @@ date: "2026-10-08"
 category: "Fractional CFO"
 readTime: "5 min read"
 excerpt: "Hiring the wrong financial role too early—or too late—is an expensive mistake. Here is a clear framework for matching financial leadership to your stage of growth."
-author: "Valueforth Advisory"
+author: "Pacegro Advisory"
 ---
 
 When a company crosses its first meaningful inflection point, founders often know they need stronger financial leadership—but aren't sure whether to hire a controller, a full-time CFO, or a fractional advisory partner.

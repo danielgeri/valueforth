@@ -1,42 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --vf-navy: #101828;
-  --vf-navy-soft: #1d2939;
-  --vf-bg: #f8f9fb;
-  --vf-surface: #ffffff;
-  --vf-emerald: #087f5b;
-  --vf-emerald-dark: #066347;
-  --vf-emerald-tint: #ecfdf5;
-  --vf-slate: #667085;
-  --vf-slate-strong: #475467;
-  --vf-border: rgba(16, 24, 40, 0.08);
-  --vf-border-strong: rgba(16, 24, 40, 0.14);
+  --pg-ink: #0a0a0a;
+  --pg-ink-soft: #171717;
+  --pg-surface: #ffffff;
+  --pg-alabaster: #f6f6f7;
+  --pg-graphite: #525252;
+  --pg-muted: #737373;
+  --pg-border: #e5e5e5;
+  --pg-border-strong: #d4d4d4;
+  --pg-signal: #057a55;
+  --pg-signal-dark: #046c4e;
 }
 
 @theme inline {
-  --color-navy: var(--vf-navy);
-  --color-navy-soft: var(--vf-navy-soft);
-  --color-canvas: var(--vf-bg);
-  --color-surface: var(--vf-surface);
-  --color-emerald-accent: var(--vf-emerald);
-  --color-emerald-dark: var(--vf-emerald-dark);
-  --color-emerald-tint: var(--vf-emerald-tint);
-  --color-slate-muted: var(--vf-slate);
-  --color-slate-strong: var(--vf-slate-strong);
+  --color-ink: var(--pg-ink);
+  --color-ink-soft: var(--pg-ink-soft);
+  --color-surface: var(--pg-surface);
+  --color-alabaster: var(--pg-alabaster);
+  --color-graphite: var(--pg-graphite);
+  --color-muted: var(--pg-muted);
+  --color-hairline: var(--pg-border);
+  --color-signal: var(--pg-signal);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--vf-bg);
-  color: var(--vf-navy);
+  background-color: var(--pg-surface);
+  color: var(--pg-ink);
 }
 
 body {
-  background-color: var(--vf-bg);
-  color: var(--vf-navy);
+  background-color: var(--pg-surface);
+  color: var(--pg-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -44,81 +43,81 @@ body {
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
-/* Subtle architectural grid background */
-.bg-vf-grid {
+/* Swiss architectural hairline grid */
+.bg-pg-grid {
   background-image:
-    linear-gradient(to right, rgba(16, 24, 40, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(16, 24, 40, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(10, 10, 10, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-.bg-vf-grid-dark {
+.bg-pg-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 /* Native <dialog> modal best practices (modern-web-guidance) */
 dialog:modal {
   overscroll-behavior: contain;
   margin: auto;
-  max-width: min(94vw, 680px);
+  max-width: min(94vw, 660px);
   width: 100%;
   padding: 0;
-  border: 1px solid rgba(16, 24, 40, 0.1);
-  border-radius: 16px;
+  border: 1px solid #0a0a0a;
+  border-radius: 2px;
   background: #ffffff;
-  color: var(--vf-navy);
-  box-shadow: 0 24px 64px -16px rgba(16, 24, 40, 0.28);
+  color: var(--pg-ink);
+  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.42);
 }
 
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(16, 24, 40, 0.56);
-  backdrop-filter: blur(6px);
+  background: rgba(10, 10, 10, 0.68);
+  backdrop-filter: blur(4px);
 }
 
 /* Post-interaction native form validation (modern-web-guidance) */
-.vf-input {
+.pg-input {
   width: 100%;
-  border-radius: 10px;
-  border: 1px solid rgba(16, 24, 40, 0.14);
+  border-radius: 2px;
+  border: 1px solid #d4d4d4;
   background-color: #ffffff;
-  padding: 0.7rem 0.9rem;
+  padding: 0.75rem 0.9rem;
   font-size: 0.9375rem;
-  color: var(--vf-navy);
-  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  color: var(--pg-ink);
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
-.vf-input:focus {
+.pg-input:focus {
   outline: none;
-  border-color: var(--vf-navy);
-  box-shadow: 0 0 0 3px rgba(16, 24, 40, 0.08);
+  border-color: var(--pg-ink);
+  box-shadow: 0 0 0 1px var(--pg-ink);
 }
 
-.vf-input:is(:user-invalid, .user-invalid-fallback) {
-  border-color: #b42318;
-  background-color: #fef3f2;
+.pg-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b91c1c;
+  background-color: #fef2f2;
 }
 
-.vf-input:is(:user-valid, .user-valid-fallback) {
-  border-color: var(--vf-emerald);
+.pg-input:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--pg-ink);
 }
 
-.vf-error-msg {
+.pg-error-msg {
   display: none;
   margin-top: 0.35rem;
   font-size: 0.8125rem;
-  color: #b42318;
+  color: #b91c1c;
   line-height: 1.4;
 }
 
-.vf-input:is(:user-invalid, .user-invalid-fallback) + .vf-error-msg {
+.pg-input:is(:user-invalid, .user-invalid-fallback) + .pg-error-msg {
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -137,99 +136,100 @@ dialog::backdrop {
   white-space: nowrap !important;
 }
 
-/* Subtle telemetry flow animation */
-@keyframes vf-dash-flow {
+/* Kinetic isometric line motion */
+@keyframes pg-signal-flow {
   from {
-    stroke-dashoffset: 36;
+    stroke-dashoffset: 48;
   }
   to {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes vf-pulse-soft {
+@keyframes pg-beacon {
   0%, 100% {
-    opacity: 0.55;
+    opacity: 0.4;
     transform: scale(1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.12);
+    transform: scale(1.22);
   }
 }
 
-.animate-vf-flow {
-  animation: vf-dash-flow 2.8s linear infinite;
+.animate-pg-flow {
+  animation: pg-signal-flow 3.2s linear infinite;
 }
 
-.animate-vf-pulse {
-  animation: vf-pulse-soft 3.2s ease-in-out infinite;
+.animate-pg-beacon {
+  animation: pg-beacon 2.8s ease-in-out infinite;
   transform-box: fill-box;
   transform-origin: center;
 }
 
 /* Editorial prose styling for Insights articles */
-.vf-prose h2 {
+.pg-prose h2 {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   font-weight: 600;
-  color: var(--vf-navy);
-  margin-top: 2.5rem;
-  margin-bottom: 0.875rem;
-  letter-spacing: -0.02em;
+  color: var(--pg-ink);
+  margin-top: 2.75rem;
+  margin-bottom: 0.9rem;
+  letter-spacing: -0.025em;
 }
 
-.vf-prose h3 {
+.pg-prose h3 {
   font-family: var(--font-display);
-  font-size: 1.1875rem;
+  font-size: 1.2rem;
   font-weight: 600;
-  color: var(--vf-navy);
-  margin-top: 1.875rem;
-  margin-bottom: 0.625rem;
+  color: var(--pg-ink);
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
 }
 
-.vf-prose p {
-  color: var(--vf-slate-strong);
-  line-height: 1.78;
-  margin-bottom: 1.25rem;
+.pg-prose p {
+  color: var(--pg-graphite);
+  line-height: 1.82;
+  margin-bottom: 1.35rem;
   font-size: 1.03125rem;
 }
 
-.vf-prose ul, .vf-prose ol {
-  margin-bottom: 1.4rem;
+.pg-prose ul, .pg-prose ol {
+  margin-bottom: 1.5rem;
   padding-left: 1.35rem;
-  color: var(--vf-slate-strong);
+  color: var(--pg-graphite);
 }
 
-.vf-prose ul {
-  list-style-type: disc;
+.pg-prose ul {
+  list-style-type: square;
 }
 
-.vf-prose ol {
+.pg-prose ol {
   list-style-type: decimal;
 }
 
-.vf-prose li {
-  margin-bottom: 0.55rem;
-  line-height: 1.7;
+.pg-prose li {
+  margin-bottom: 0.6rem;
+  line-height: 1.72;
 }
 
-.vf-prose strong {
-  color: var(--vf-navy);
+.pg-prose strong {
+  color: var(--pg-ink);
   font-weight: 600;
 }
 
-.vf-prose blockquote {
-  border-left: 2px solid var(--vf-emerald);
-  background: #ffffff;
-  padding: 1rem 1.25rem;
-  border-radius: 0 10px 10px 0;
-  margin: 1.75rem 0;
-  color: var(--vf-navy);
-  font-style: normal;
+.pg-prose blockquote {
+  border-left: 2px solid var(--pg-ink);
+  background: var(--pg-alabaster);
+  padding: 1.25rem 1.5rem;
+  margin: 2rem 0;
+  color: var(--pg-ink);
+  font-family: var(--font-display);
+  font-size: 1.075rem;
 }
 
-.vf-prose blockquote p:last-child {
+.pg-prose blockquote p {
+  color: var(--pg-ink);
   margin-bottom: 0;
 }
 
@@ -237,8 +237,8 @@ dialog::backdrop {
   html {
     scroll-behavior: auto;
   }
-  .animate-vf-flow,
-  .animate-vf-pulse {
+  .animate-pg-flow,
+  .animate-pg-beacon {
     animation: none;
   }
 }

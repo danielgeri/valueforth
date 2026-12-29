@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import { BookingProvider } from "@/components/BookingProvider";
@@ -13,8 +13,14 @@ const inter = Inter({
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -22,8 +28,8 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Financial Advisory & Technology Consulting`,
-    template: `%s | ${siteConfig.name}`,
+    default: `${siteConfig.wordmark} — Financial Advisory & Technology Consulting`,
+    template: `%s | ${siteConfig.wordmark}`,
   },
   description: siteConfig.description,
   keywords: [
@@ -34,19 +40,20 @@ export const metadata: Metadata = {
     "AI business automation",
     "FP&A",
     "accounting operations",
-    "Valueforth",
+    "Pacegro",
+    "PACEGRO",
   ],
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} — Move your business forward.`,
+    siteName: siteConfig.wordmark,
+    title: `${siteConfig.wordmark} — Move your business forward.`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Financial Advisory & Technology Consulting`,
+    title: `${siteConfig.wordmark} — Financial Advisory & Technology Consulting`,
     description: siteConfig.description,
   },
   verification: siteConfig.analytics.googleSiteVerification
@@ -57,7 +64,8 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "FinancialService",
-  name: siteConfig.name,
+  name: siteConfig.wordmark,
+  alternateName: siteConfig.name,
   url: siteConfig.url,
   description: siteConfig.description,
   email: siteConfig.contactEmail,
@@ -80,12 +88,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#F8F9FB] text-[#101828]">
+      <body className="flex min-h-full flex-col bg-white text-[#0A0A0A]">
         <a
           href="#main-content"
-          className="visually-hidden focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#101828] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          className="visually-hidden focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[2px] focus:bg-[#0A0A0A] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
         >
           Skip to main content
         </a>

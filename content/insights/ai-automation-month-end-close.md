@@ -4,7 +4,7 @@ date: "2026-10-29"
 category: "AI & Automation"
 readTime: "5 min read"
 excerpt: "Practical AI in finance isn't about replacing judgment—it's about eliminating repetitive reconciliation, exception routing, and variance prep with reliable guardrails."
-author: "Valueforth Advisory"
+author: "Pacegro Advisory"
 ---
 
 There is no shortage of hype around artificial intelligence in finance. Yet when executives look closely at their actual operations, the gap between flashy demos and trustworthy financial controls can feel wide.

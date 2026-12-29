@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Calendar, CheckCircle2, Mail, MapPin } from "lucide-react";
+import { Calendar, Check, Mail, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ContactForm } from "@/components/ContactForm";
 import { ConsultationButton } from "@/components/ConsultationButton";
@@ -7,52 +7,59 @@ import { ConsultationButton } from "@/components/ConsultationButton";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Schedule a consultation or send a message to Valueforth to discuss financial advisory, systems implementation, or business automation.",
+    "Schedule a consultation or send a message to Pacegro to discuss financial advisory, systems implementation, or business automation.",
 };
 
 export default function ContactPage() {
   return (
     <>
-      <section className="border-b border-[#101828]/8 bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#087F5B]">
-            Contact
+      <section className="relative border-b border-[#E5E5E5] bg-white py-16 sm:py-24">
+        <div
+          aria-hidden="true"
+          className="bg-pg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,white_60%,transparent)]"
+        />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+            PACEGRO // CONTACT
           </p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-[#101828] sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-5xl">
             Let’s build a stronger, smarter and more scalable business.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#475467] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#525252] sm:text-lg">
             Schedule a 30-minute executive discovery call directly, or send us a
             note with a bit of context on your company and goals.
           </p>
         </div>
       </section>
 
-      <section className="py-16 sm:py-24">
+      <section className="bg-[#F6F6F7] py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="grid gap-10 lg:grid-cols-12">
-            {/* Left column: Consultation Booking Card + Direct Contact */}
+          <div className="grid gap-8 lg:grid-cols-12">
+            {/* Left column: Consultation Card + Direct Contact */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-2xl border border-[#101828]/10 bg-[#101828] p-7 text-white">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#6EE7B7]">
-                  <Calendar className="h-5 w-5" aria-hidden="true" />
+              <div className="border border-[#0A0A0A] bg-[#0A0A0A] p-8 text-white">
+                <div className="inline-flex h-10 w-10 items-center justify-center border border-white/20 bg-white/5 text-white">
+                  <Calendar className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
                 </div>
-                <h2 className="mt-5 font-display text-xl font-semibold">
+                <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">
+                  EXECUTIVE DISCOVERY
+                </p>
+                <h2 className="mt-2 font-display text-xl font-semibold">
                   {siteConfig.booking.sessionTitle}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-white/75">
-                  The fastest way to see if Valueforth is the right fit for your
-                  business.
+                <p className="mt-2 text-sm leading-relaxed text-white/70">
+                  The fastest way to see if Pacegro is the right partner for
+                  your business.
                 </p>
 
-                <ul className="mt-5 space-y-2.5">
+                <ul className="mt-6 space-y-2.5 border-t border-white/12 pt-5">
                   {siteConfig.booking.sessionDetails.map((detail) => (
                     <li
                       key={detail}
-                      className="flex items-start gap-2.5 text-xs leading-relaxed text-white/80"
+                      className="flex items-start gap-2.5 text-xs leading-relaxed text-white/75"
                     >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#6EE7B7]"
+                      <Check
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#057A55]"
                         aria-hidden="true"
                       />
                       <span>{detail}</span>
@@ -60,29 +67,29 @@ export default function ContactPage() {
                   ))}
                 </ul>
 
-                <div className="mt-6">
-                  <ConsultationButton variant="emerald" className="w-full">
+                <div className="mt-7">
+                  <ConsultationButton variant="inverted" className="w-full">
                     Schedule a Consultation
                   </ConsultationButton>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#101828]/8 bg-white p-6">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#101828]">
+              <div className="border border-[#E5E5E5] bg-white p-6">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#737373]">
                   Direct Details
                 </h3>
-                <ul className="mt-4 space-y-3.5 text-sm text-[#475467]">
+                <ul className="mt-4 space-y-3.5 text-sm text-[#525252]">
                   <li className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 text-[#087F5B]" aria-hidden="true" />
+                    <Mail className="h-4 w-4 text-[#0A0A0A]" aria-hidden="true" />
                     <a
                       href={`mailto:${siteConfig.contactEmail}`}
-                      className="font-medium text-[#101828] hover:text-[#087F5B]"
+                      className="font-medium text-[#0A0A0A] underline-offset-4 hover:underline"
                     >
                       {siteConfig.contactEmail}
                     </a>
                   </li>
                   <li className="flex items-center gap-3">
-                    <MapPin className="h-4 w-4 text-[#667085]" aria-hidden="true" />
+                    <MapPin className="h-4 w-4 text-[#737373]" aria-hidden="true" />
                     <span>{siteConfig.location}</span>
                   </li>
                 </ul>

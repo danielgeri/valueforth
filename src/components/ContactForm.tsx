@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AlertCircle, ArrowRight, CheckCircle2, Mail } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, Mail } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 type SubmitState = "idle" | "submitting" | "success" | "demo-ready" | "error";
@@ -152,15 +152,12 @@ export function ContactForm() {
     const focusArea = String(formData.get("focus") || "").trim();
     const message = String(formData.get("message") || "").trim();
 
-    const subject = encodeURIComponent(
-      `Valueforth Inquiry — ${company || name}`
-    );
+    const subject = encodeURIComponent(`PACEGRO Inquiry — ${company || name}`);
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\nCompany: ${company || "—"}\nArea of Interest: ${focusArea || "General Advisory"}\n\nMessage:\n${message}`
     );
     setMailtoHref(`mailto:${siteConfig.contactEmail}?subject=${subject}&body=${body}`);
 
-    // If Web3Forms key is not yet configured, provide a clean preview + mailto path
     if (!siteConfig.contactForm.accessKey) {
       setStatus("demo-ready");
       return;
@@ -171,8 +168,8 @@ export function ContactForm() {
 
     try {
       formData.append("access_key", siteConfig.contactForm.accessKey);
-      formData.append("subject", `New Valueforth Inquiry from ${name}`);
-      formData.append("from_name", "Valueforth Website");
+      formData.append("subject", `New PACEGRO Inquiry from ${name}`);
+      formData.append("from_name", "PACEGRO Website");
 
       const response = await fetch(siteConfig.contactForm.endpoint, {
         method: "POST",
@@ -201,21 +198,21 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-[#087F5B]/25 bg-white p-8 shadow-xs">
-        <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#087F5B]">
-          <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+      <div className="border border-[#0A0A0A] bg-white p-8">
+        <div className="inline-flex h-10 w-10 items-center justify-center border border-[#0A0A0A] bg-[#0A0A0A] text-white">
+          <Check className="h-5 w-5 text-[#34D399]" aria-hidden="true" />
         </div>
-        <h3 className="mt-5 font-display text-xl font-semibold text-[#101828]">
+        <h3 className="mt-5 font-display text-xl font-semibold text-[#0A0A0A]">
           Message received.
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#475467]">
-          Thank you for reaching out to Valueforth. A partner will review your
-          note and respond within one business day.
+        <p className="mt-2 text-sm leading-relaxed text-[#525252]">
+          Thank you for reaching out to Pacegro. A partner will review your note
+          and respond within one business day.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#101828]/14 px-4 py-2.5 text-sm font-medium text-[#101828] transition-colors hover:bg-[#F8F9FB]"
+          className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-[#0A0A0A]/25 px-4 py-2.5 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] hover:bg-[#FAFAFA]"
         >
           Send another message
         </button>
@@ -225,25 +222,25 @@ export function ContactForm() {
 
   if (status === "demo-ready") {
     return (
-      <div className="rounded-2xl border border-[#087F5B]/25 bg-white p-8 shadow-xs">
-        <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#087F5B]">
-          <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+      <div className="border border-[#0A0A0A] bg-white p-8">
+        <div className="inline-flex h-10 w-10 items-center justify-center border border-[#0A0A0A] bg-[#0A0A0A] text-white">
+          <Check className="h-5 w-5 text-[#34D399]" aria-hidden="true" />
         </div>
-        <h3 className="mt-5 font-display text-xl font-semibold text-[#101828]">
-          Your message is ready to send.
+        <h3 className="mt-5 font-display text-xl font-semibold text-[#0A0A0A]">
+          Your inquiry is ready to send.
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#475467]">
-          Direct email delivery activates automatically once you add your free
+        <p className="mt-2 text-sm leading-relaxed text-[#525252]">
+          Direct inbox delivery activates automatically once you add your free
           Web3Forms key in{" "}
-          <code className="rounded bg-[#F8F9FB] px-1.5 py-0.5 text-xs text-[#101828]">
+          <code className="bg-[#F6F6F7] px-1.5 py-0.5 font-mono text-xs text-[#0A0A0A]">
             NEXT_PUBLIC_WEB3FORMS_KEY
           </code>
-          . In the meantime, send your pre-filled inquiry in one click:
+          . Send your pre-filled inquiry right now in one click:
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href={mailtoHref}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#101828] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1D2939]"
+            className="inline-flex items-center gap-2 rounded-[2px] bg-[#0A0A0A] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#262626]"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             Open Pre-Filled Email
@@ -251,7 +248,7 @@ export function ContactForm() {
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="inline-flex cursor-pointer items-center rounded-lg border border-[#101828]/14 px-4 py-2.5 text-sm font-medium text-[#101828] transition-colors hover:bg-[#F8F9FB]"
+            className="inline-flex cursor-pointer items-center rounded-[2px] border border-[#0A0A0A]/25 px-4 py-2.5 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] hover:bg-[#FAFAFA]"
           >
             Back to form
           </button>
@@ -266,12 +263,10 @@ export function ContactForm() {
       id="inquiry-form"
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-[#101828]/10 bg-white p-6 shadow-xs sm:p-8"
+      className="border border-[#E5E5E5] bg-white p-6 sm:p-10"
     >
-      {/* Single polite live region for screen reader validation feedback */}
       <div ref={announcerRef} aria-live="polite" className="visually-hidden" />
 
-      {/* Honeypot spam protection field for Web3Forms */}
       <input
         type="checkbox"
         name="botcheck"
@@ -281,12 +276,15 @@ export function ContactForm() {
         aria-hidden="true"
       />
 
-      <div className="mb-6">
-        <h2 className="font-display text-xl font-semibold text-[#101828]">
+      <div className="mb-8 border-b border-[#E5E5E5] pb-6">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#737373]">
+          DIRECT INQUIRY
+        </p>
+        <h2 className="mt-2 font-display text-2xl font-semibold text-[#0A0A0A]">
           Send us a message
         </h2>
-        <p className="mt-1 text-sm text-[#667085]">
-          Tell us where your business is headed and how we can help. We reply
+        <p className="mt-1.5 text-sm text-[#525252]">
+          Share where your business is headed and how we can help. We reply
           within one business day.
         </p>
       </div>
@@ -294,7 +292,7 @@ export function ContactForm() {
       {status === "error" && (
         <div
           role="alert"
-          className="mb-6 flex items-start gap-2.5 rounded-xl border border-[#B42318]/20 bg-[#FEF3F2] px-4 py-3 text-sm text-[#B42318]"
+          className="mb-6 flex items-start gap-2.5 border border-[#B91C1C]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#B91C1C]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{errorMessage}</span>
@@ -305,9 +303,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-name"
-            className="block text-sm font-medium text-[#101828]"
+            className="block text-sm font-medium text-[#0A0A0A]"
           >
-            Full name <span className="text-[#087F5B]">*</span>
+            Full name <span className="text-[#057A55]">*</span>
           </label>
           <input
             id="contact-name"
@@ -318,9 +316,9 @@ export function ContactForm() {
             autoComplete="name"
             placeholder="Jordan Taylor"
             data-error="contact-name-error"
-            className="vf-input mt-1.5"
+            className="pg-input mt-1.5"
           />
-          <div id="contact-name-error" className="vf-error-msg">
+          <div id="contact-name-error" className="pg-error-msg">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Error: Please enter your full name.</span>
           </div>
@@ -329,13 +327,13 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-email"
-            className="block text-sm font-medium text-[#101828]"
+            className="block text-sm font-medium text-[#0A0A0A]"
           >
-            Work email <span className="text-[#087F5B]">*</span>
+            Work email <span className="text-[#057A55]">*</span>
           </label>
           <span
             id="contact-email-hint"
-            className="mt-0.5 block text-xs text-[#667085]"
+            className="mt-0.5 block font-mono text-[11px] text-[#737373]"
           >
             Format: name@company.com
           </span>
@@ -348,9 +346,9 @@ export function ContactForm() {
             placeholder="jordan@company.com"
             aria-describedby="contact-email-hint"
             data-error="contact-email-error"
-            className="vf-input mt-1.5"
+            className="pg-input mt-1.5"
           />
-          <div id="contact-email-error" className="vf-error-msg">
+          <div id="contact-email-error" className="pg-error-msg">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Error: Enter a valid email address such as name@company.com.</span>
           </div>
@@ -359,7 +357,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-company"
-            className="block text-sm font-medium text-[#101828]"
+            className="block text-sm font-medium text-[#0A0A0A]"
           >
             Company
           </label>
@@ -369,14 +367,14 @@ export function ContactForm() {
             type="text"
             autoComplete="organization"
             placeholder="Acme Holdings"
-            className="vf-input mt-1.5"
+            className="pg-input mt-1.5"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-focus"
-            className="block text-sm font-medium text-[#101828]"
+            className="block text-sm font-medium text-[#0A0A0A]"
           >
             Primary focus
           </label>
@@ -384,7 +382,7 @@ export function ContactForm() {
             id="contact-focus"
             name="focus"
             defaultValue=""
-            className="vf-input mt-1.5"
+            className="pg-input mt-1.5"
           >
             <option value="">Select an area…</option>
             <option value="Accounting & Financial Operations">
@@ -412,9 +410,9 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="contact-message"
-          className="block text-sm font-medium text-[#101828]"
+          className="block text-sm font-medium text-[#0A0A0A]"
         >
-          How can we help? <span className="text-[#087F5B]">*</span>
+          How can we help? <span className="text-[#057A55]">*</span>
         </label>
         <textarea
           id="contact-message"
@@ -424,22 +422,22 @@ export function ContactForm() {
           rows={4}
           placeholder="Share a brief overview of your business, current financial stack, or goals for the next 6–12 months."
           data-error="contact-message-error"
-          className="vf-input mt-1.5 resize-y"
+          className="pg-input mt-1.5 resize-y"
         />
-        <div id="contact-message-error" className="vf-error-msg">
+        <div id="contact-message-error" className="pg-error-msg">
           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>Error: Please share at least a brief sentence (10+ characters).</span>
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-[#667085]">
-          Protected against spam · Your information stays strictly confidential.
+      <div className="mt-7 flex flex-col gap-4 border-t border-[#E5E5E5] pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#737373]">
+          Spam protected · Strictly confidential
         </p>
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#101828] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1D2939] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#0A0A0A] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#262626] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "submitting" ? "Sending…" : "Send Message"}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

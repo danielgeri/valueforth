@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { approachSteps, industriesData, servicesData } from "@/data/content";
 import { getAllInsights } from "@/lib/insights";
@@ -7,49 +8,51 @@ import { ServiceIcon } from "@/components/ServiceIcon";
 import { ConsultationButton } from "@/components/ConsultationButton";
 import { CtaBand } from "@/components/CtaBand";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export default function HomePage() {
   const recentInsights = getAllInsights().slice(0, 3);
 
   return (
     <>
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-[#101828]/8 bg-[#F8F9FB]">
+      <section className="relative overflow-hidden border-b border-[#E5E5E5] bg-white">
         <div
           aria-hidden="true"
-          className="bg-vf-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,white_60%,transparent)]"
+          className="bg-pg-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,white_65%,transparent)]"
         />
         <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-16 sm:pb-28 sm:pt-24 lg:pt-28">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#101828]/10 bg-white px-3.5 py-1.5 text-xs font-medium text-[#475467] shadow-2xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#087F5B]" />
+              <div className="inline-flex items-center gap-2.5 border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#525252]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#057A55]" aria-hidden="true" />
                 <span>Finance</span>
-                <span className="text-[#101828]/25">·</span>
+                <span className="text-[#D4D4D4]">/</span>
                 <span>Technology</span>
-                <span className="text-[#101828]/25">·</span>
+                <span className="text-[#D4D4D4]">/</span>
                 <span>Growth</span>
               </div>
 
-              <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight text-[#101828] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
+              <h1 className="mt-7 font-display text-4xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-5xl lg:text-[4rem] lg:leading-[1.02]">
                 Move your business forward.
               </h1>
 
-              <p className="mt-5 font-display text-lg font-medium text-[#101828]/90 sm:text-xl">
+              <p className="mt-6 font-display text-lg font-medium tracking-[-0.015em] text-[#0A0A0A] sm:text-xl">
                 Financial expertise. Intelligent technology. Sustainable growth.
               </p>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#475467] sm:text-[1.0625rem]">
-                Valueforth helps businesses build stronger financial foundations,
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#525252] sm:text-[1.0625rem]">
+                Pacegro helps businesses build stronger financial foundations,
                 modernize their operations and make smarter decisions.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-9 flex flex-wrap items-center gap-3.5">
                 <ConsultationButton variant="primary" className="px-6 py-3.5">
                   Schedule a Consultation
                 </ConsultationButton>
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#101828]/14 bg-white px-5 py-3.5 text-sm font-medium text-[#101828] transition-colors hover:border-[#101828]/25 hover:bg-[#F8F9FB]"
+                  className="inline-flex items-center gap-2 rounded-[2px] border border-[#0A0A0A]/20 bg-white px-5 py-3.5 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] hover:bg-[#FAFAFA]"
                 >
                   Explore Our Services
                 </Link>
@@ -63,56 +66,102 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. SERVICES SECTION */}
-      <section className="py-20 sm:py-28">
+      {/* ARCHITECTURAL PILLAR BAND */}
+      <section className="border-b border-[#1F1F1F] bg-[#0A0A0A] text-white">
+        <div className="mx-auto grid max-w-6xl divide-y divide-white/12 px-6 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {[
+            {
+              index: "01",
+              title: "Finance",
+              text: "Institutional-grade accounting, fractional CFO leadership, and disciplined cash forecasting.",
+            },
+            {
+              index: "02",
+              title: "Technology",
+              text: "Modern ERP architecture, financial systems integration, and practical AI automation.",
+            },
+            {
+              index: "03",
+              title: "Growth",
+              text: "Executive FP&A dashboards, margin intelligence, and scalable infrastructure built to compound.",
+            },
+          ].map((pillar) => (
+            <div key={pillar.index} className="py-7 md:px-8 md:first:pl-0 md:last:pr-0">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
+                  {pillar.index} {"//"} PILLAR
+                </span>
+                {pillar.index === "03" && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#057A55]" aria-hidden="true" />
+                )}
+              </div>
+              <h2 className="mt-2.5 font-display text-lg font-semibold text-white">
+                {pillar.title}
+              </h2>
+              <p className="mt-1.5 text-sm leading-relaxed text-white/65">
+                {pillar.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 2. SERVICES SECTION — SWISS 1PX HAIRLINE GRID */}
+      <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#087F5B]">
-                Services
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+                01 // SERVICES
               </p>
-              <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#101828] sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]">
                 Built for the next stage of your business.
               </h2>
             </div>
             <Link
               href="/services"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#101828] transition-colors hover:text-[#087F5B]"
+              className="inline-flex items-center gap-2 border-b border-[#0A0A0A] pb-1 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#057A55] hover:text-[#057A55]"
             >
               View full capabilities
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {servicesData.map((service) => (
+          <div className="mt-12 grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] md:grid-cols-2 lg:grid-cols-3">
+            {servicesData.map((service, idx) => (
               <Link
                 key={service.id}
                 href={`/services#${service.id}`}
-                className="group flex flex-col justify-between rounded-2xl border border-[#101828]/8 bg-white p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#101828]/18 hover:shadow-[0_14px_34px_-18px_rgba(16,24,40,0.16)]"
+                className="group relative flex flex-col justify-between bg-white p-8 transition-colors hover:bg-[#FAFAFA]"
               >
+                {/* Razor obsidian top hover rule */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#0A0A0A] transition-transform duration-200 group-hover:scale-x-100"
+                />
+
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#101828]/8 bg-[#F8F9FB] text-[#101828] transition-colors group-hover:border-[#087F5B]/25 group-hover:bg-[#ECFDF5] group-hover:text-[#087F5B]">
-                      <ServiceIcon name={service.icon} className="h-5 w-5" />
-                    </div>
-                    <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#667085]">
-                      {service.category}
+                    <span className="font-mono text-[11px] tracking-[0.14em] text-[#737373]">
+                      0{idx + 1} · {service.category.toUpperCase()}
                     </span>
+                    <div className="inline-flex h-9 w-9 items-center justify-center border border-[#E5E5E5] bg-[#FAFAFA] text-[#0A0A0A] transition-colors group-hover:border-[#0A0A0A] group-hover:bg-[#0A0A0A] group-hover:text-white">
+                      <ServiceIcon name={service.icon} className="h-4 w-4" />
+                    </div>
                   </div>
 
-                  <h3 className="mt-6 font-display text-lg font-semibold text-[#101828]">
+                  <h3 className="mt-7 font-display text-xl font-semibold text-[#0A0A0A]">
                     {service.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#667085]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#525252]">
                     {service.shortDescription}
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center gap-1 text-xs font-medium text-[#101828] transition-colors group-hover:text-[#087F5B]">
-                  <span>Learn more</span>
+                <div className="mt-8 flex items-center justify-between border-t border-[#E5E5E5] pt-4 text-xs font-medium text-[#0A0A0A]">
+                  <span>Explore capability</span>
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="h-4 w-4 text-[#737373] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0A0A0A]"
                     aria-hidden="true"
                   />
                 </div>
@@ -123,43 +172,49 @@ export default function HomePage() {
       </section>
 
       {/* 3. OUR APPROACH SECTION */}
-      <section className="border-y border-[#101828]/8 bg-white py-20 sm:py-28">
+      <section className="border-y border-[#E5E5E5] bg-[#F6F6F7] py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#087F5B]">
-              Our Approach
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#101828] sm:text-4xl">
-              Clarity today. Growth tomorrow.
-            </h2>
-            <p className="mt-3.5 text-base leading-relaxed text-[#667085]">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+                02 // OUR APPROACH
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.08]">
+                Clarity today. Growth tomorrow.
+              </h2>
+            </div>
+            <p className="text-sm leading-relaxed text-[#525252] sm:text-base lg:col-span-5">
               A disciplined four-step operating cadence that connects financial
               rigor with modern systems—without disrupting your team.
             </p>
           </div>
 
-          <div className="relative mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {/* Subtle connecting rule on desktop */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-6 right-6 top-6 hidden h-px bg-gradient-to-r from-[#101828]/15 via-[#087F5B]/35 to-[#101828]/15 lg:block"
-            />
-
-            {approachSteps.map((step) => (
+          <div className="mt-14 grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] md:grid-cols-2 lg:grid-cols-4">
+            {approachSteps.map((step, idx) => (
               <div
                 key={step.number}
-                className="relative flex flex-col rounded-2xl border border-[#101828]/8 bg-[#F8F9FB]/70 p-6"
+                className="flex flex-col justify-between bg-white p-7"
               >
-                <div className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#101828]/10 bg-white font-display text-sm font-semibold text-[#101828] shadow-2xs tabular-nums">
-                  {step.number}
+                <div>
+                  <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-4">
+                    <span className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] tabular-nums">
+                      {step.number}
+                    </span>
+                    <span
+                      className={`h-2 w-2 ${
+                        idx === 3 ? "rounded-full bg-[#057A55]" : "bg-[#0A0A0A]"
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <h3 className="mt-6 font-display text-xl font-semibold text-[#0A0A0A]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm font-medium leading-relaxed text-[#0A0A0A]/85">
+                    {step.shortDescription}
+                  </p>
                 </div>
-                <h3 className="mt-6 font-display text-xl font-semibold text-[#101828]">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm font-medium leading-relaxed text-[#475467]">
-                  {step.shortDescription}
-                </p>
-                <p className="mt-3 text-xs leading-relaxed text-[#667085]">
+                <p className="mt-4 text-xs leading-relaxed text-[#525252]">
                   {step.detail}
                 </p>
               </div>
@@ -168,92 +223,104 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. INDUSTRIES SECTION */}
-      <section className="py-20 sm:py-28">
+      {/* 4. INDUSTRIES SECTION — ARCHITECTURAL EDITORIAL INDEX */}
+      <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#087F5B]">
-                Industries
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+                03 // INDUSTRIES
               </p>
-              <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#101828] sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-4xl">
                 Tailored to how modern businesses operate.
               </h2>
             </div>
             <Link
               href="/industries"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#101828] transition-colors hover:text-[#087F5B]"
+              className="inline-flex items-center gap-2 border-b border-[#0A0A0A] pb-1 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#057A55] hover:text-[#057A55]"
             >
               Explore industry expertise
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-6">
-            {industriesData.map((industry, index) => {
-              const spanClass = index < 2 ? "md:col-span-3" : "md:col-span-2";
-              return (
-                <Link
-                  key={industry.id}
-                  href={`/industries#${industry.id}`}
-                  className={`group flex flex-col justify-between rounded-2xl border border-[#101828]/8 bg-white p-6 transition-all hover:border-[#101828]/18 hover:shadow-sm ${spanClass}`}
-                >
-                  <div>
-                    <span className="inline-block rounded-md bg-[#F8F9FB] px-2.5 py-1 text-[11px] font-medium text-[#475467]">
-                      {industry.tag}
-                    </span>
-                    <h3 className="mt-4 font-display text-lg font-semibold text-[#101828] transition-colors group-hover:text-[#087F5B]">
-                      {industry.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#667085]">
-                      {industry.summary}
-                    </p>
-                  </div>
+          <div className="mt-12 divide-y divide-[#E5E5E5] border-y border-[#E5E5E5]">
+            {industriesData.map((industry, index) => (
+              <Link
+                key={industry.id}
+                href={`/industries#${industry.id}`}
+                className="group grid items-center gap-4 py-7 transition-colors hover:bg-[#FAFAFA] sm:px-4 md:grid-cols-12"
+              >
+                <div className="flex items-baseline gap-4 md:col-span-4">
+                  <span className="font-mono text-xs text-[#737373] tabular-nums">
+                    0{index + 1}
+                  </span>
+                  <h3 className="font-display text-xl font-semibold text-[#0A0A0A] transition-colors group-hover:text-[#057A55]">
+                    {industry.title}
+                  </h3>
+                </div>
 
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[#101828]/6 pt-4">
-                    {industry.focusMetrics.map((metric) => (
-                      <span
-                        key={metric}
-                        className="rounded-full border border-[#101828]/8 px-2.5 py-0.5 text-[11px] text-[#475467]"
-                      >
-                        {metric}
-                      </span>
-                    ))}
-                  </div>
-                </Link>
-              );
-            })}
+                <p className="text-sm leading-relaxed text-[#525252] md:col-span-5">
+                  {industry.summary}
+                </p>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 md:col-span-3 md:justify-end">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#525252]">
+                    {industry.tag}
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-[#737373] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0A0A0A]"
+                    aria-hidden="true"
+                  />
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5. ABOUT SECTION */}
-      <section className="border-y border-[#101828]/8 bg-white py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+      {/* 5. ABOUT SECTION — HIGH-CONTRAST OBSIDIAN EDITORIAL BAND */}
+      <section className="relative overflow-hidden border-y border-[#1F1F1F] bg-[#0A0A0A] py-20 text-white sm:py-28">
+        <div
+          aria-hidden="true"
+          className="bg-pg-grid-dark pointer-events-none absolute inset-0 opacity-60"
+        />
+        {/* Subtle oversized PG hexagonal monogram watermark */}
+        <Image
+          src={`${basePath}/brand/pacegro-mark-white.png`}
+          alt=""
+          aria-hidden="true"
+          width={398}
+          height={519}
+          unoptimized
+          className="pointer-events-none absolute -left-24 top-1/2 hidden h-[420px] w-auto -translate-y-1/2 opacity-[0.045] select-none lg:block"
+        />
+
+        <div className="relative mx-auto max-w-6xl px-6">
+          <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#087F5B]">
-                About Valueforth
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
+                04 // ABOUT PACEGRO
               </p>
-              <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#101828] sm:text-4xl">
+              <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
                 More than accounting. A partner in progress.
               </h2>
-              <p className="mt-5 text-base leading-relaxed text-[#475467] sm:text-lg">
-                Valueforth brings finance, technology and business strategy
+              <p className="mt-6 text-base leading-relaxed text-white/80 sm:text-lg">
+                Pacegro brings finance, technology and business strategy
                 together to help companies operate smarter and grow with
                 confidence.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-[#667085]">
+              <p className="mt-4 text-sm leading-relaxed text-white/60">
                 Traditional firms look in the rearview mirror. Software vendors
                 sell tools without financial context. We bridge both—combining
                 executive financial judgment with modern systems and practical
                 automation.
               </p>
 
-              <div className="mt-7">
+              <div className="mt-8">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#101828] transition-colors hover:text-[#087F5B]"
+                  className="inline-flex items-center gap-2 border-b border-white pb-1 text-sm font-medium text-white transition-colors hover:border-[#34D399] hover:text-[#34D399]"
                 >
                   Learn more about our firm
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -261,70 +328,64 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Abstract architectural three-pillar card */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-[#101828]/10 bg-[#F8F9FB] p-6 sm:p-8">
-                <div className="space-y-4">
-                  {[
-                    {
-                      pillar: "Finance",
-                      subtitle: "Institutional rigor & decision clarity",
-                      points: [
-                        "Audit-ready operations & clean closes",
-                        "Executive forecasting & cash discipline",
-                      ],
-                    },
-                    {
-                      pillar: "Technology",
-                      subtitle: "Modern stack & pragmatic AI automation",
-                      points: [
-                        "Connected ERP, billing, and spend platforms",
-                        "Automated workflows with clear controls",
-                      ],
-                    },
-                    {
-                      pillar: "Growth",
-                      subtitle: "Scalable infrastructure built to compound",
-                      points: [
-                        "Unit economics & profitability intelligence",
-                        "Strategic support through key milestones",
-                      ],
-                    },
-                  ].map((item, idx) => (
-                    <div
-                      key={item.pillar}
-                      className="rounded-xl border border-[#101828]/8 bg-white p-5"
-                    >
-                      <div className="flex items-center justify-between gap-4">
-                        <div>
-                          <p className="font-display text-base font-semibold text-[#101828]">
-                            {item.pillar}
-                          </p>
-                          <p className="text-xs text-[#667085]">
-                            {item.subtitle}
-                          </p>
-                        </div>
-                        <span className="font-display text-xs font-semibold text-[#087F5B] tabular-nums">
-                          0{idx + 1}
-                        </span>
+              <div className="divide-y divide-white/12 border border-white/12 bg-white/[0.02]">
+                {[
+                  {
+                    pillar: "Finance",
+                    subtitle: "Institutional rigor & decision clarity",
+                    points: [
+                      "Audit-ready operations & clean closes",
+                      "Executive forecasting & cash discipline",
+                    ],
+                  },
+                  {
+                    pillar: "Technology",
+                    subtitle: "Modern stack & pragmatic AI automation",
+                    points: [
+                      "Connected ERP, billing, and spend platforms",
+                      "Automated workflows with clear controls",
+                    ],
+                  },
+                  {
+                    pillar: "Growth",
+                    subtitle: "Scalable infrastructure built to compound",
+                    points: [
+                      "Unit economics & profitability intelligence",
+                      "Strategic support through key milestones",
+                    ],
+                  },
+                ].map((item, idx) => (
+                  <div key={item.pillar} className="p-6 sm:p-7">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <div>
+                        <p className="font-display text-lg font-semibold text-white">
+                          {item.pillar}
+                        </p>
+                        <p className="mt-0.5 text-xs text-white/55">
+                          {item.subtitle}
+                        </p>
                       </div>
-                      <ul className="mt-3.5 grid gap-2 sm:grid-cols-2">
-                        {item.points.map((pt) => (
-                          <li
-                            key={pt}
-                            className="flex items-start gap-2 text-xs text-[#475467]"
-                          >
-                            <Check
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#087F5B]"
-                              aria-hidden="true"
-                            />
-                            <span>{pt}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <span className="font-mono text-xs text-white/45 tabular-nums">
+                        0{idx + 1}
+                      </span>
                     </div>
-                  ))}
-                </div>
+                    <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                      {item.points.map((pt) => (
+                        <li
+                          key={pt}
+                          className="flex items-start gap-2 text-xs leading-relaxed text-white/75"
+                        >
+                          <Check
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#057A55]"
+                            aria-hidden="true"
+                          />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -333,50 +394,52 @@ export default function HomePage() {
 
       {/* 6. LATEST INSIGHTS PREVIEW */}
       {recentInsights.length > 0 && (
-        <section className="pt-20 sm:pt-24">
+        <section className="bg-white pt-20 sm:pt-28">
           <div className="mx-auto max-w-6xl px-6">
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#087F5B]">
-                  Insights
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+                  05 // INSIGHTS
                 </p>
-                <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-[#101828] sm:text-3xl">
+                <h2 className="mt-3 font-display text-2xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-3xl">
                   Perspectives on modern finance & technology.
                 </h2>
               </div>
               <Link
                 href="/insights"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#101828] transition-colors hover:text-[#087F5B]"
+                className="inline-flex items-center gap-2 border-b border-[#0A0A0A] pb-1 text-sm font-medium text-[#0A0A0A] transition-colors hover:border-[#057A55] hover:text-[#057A55]"
               >
                 All insights
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <div className="mt-10 grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] md:grid-cols-3">
               {recentInsights.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/insights/${post.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-[#101828]/8 bg-white p-6 transition-all hover:border-[#101828]/18 hover:shadow-sm"
+                  className="group flex flex-col justify-between bg-white p-7 transition-colors hover:bg-[#FAFAFA]"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#667085]">
-                      <span className="font-medium text-[#087F5B]">
-                        {post.category}
-                      </span>
+                    <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#737373]">
+                      <span className="text-[#0A0A0A]">{post.category}</span>
                       <span>{post.readTime}</span>
                     </div>
-                    <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-[#101828] transition-colors group-hover:text-[#087F5B]">
+                    <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#057A55]">
                       {post.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#667085]">
+                    <p className="mt-3 text-sm leading-relaxed text-[#525252]">
                       {post.excerpt}
                     </p>
                   </div>
-                  <p className="mt-5 text-xs font-medium text-[#475467]">
-                    {post.formattedDate}
-                  </p>
+                  <div className="mt-6 flex items-center justify-between border-t border-[#E5E5E5] pt-4 font-mono text-[11px] text-[#737373]">
+                    <span>{post.formattedDate}</span>
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 text-[#0A0A0A]"
+                      aria-hidden="true"
+                    />
+                  </div>
                 </Link>
               ))}
             </div>

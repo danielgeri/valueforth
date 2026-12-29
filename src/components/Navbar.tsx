@@ -21,18 +21,18 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#101828]/8 bg-[#F8F9FB]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-6">
+    <header className="sticky top-0 z-40 border-b border-[#E5E5E5] bg-white/92 backdrop-blur-md">
+      <div className="mx-auto flex h-[74px] max-w-6xl items-center justify-between px-6">
         <Link
           href="/"
-          className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#101828]"
-          aria-label="Valueforth Home"
+          className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A]"
+          aria-label="PACEGRO Home"
         >
           <Logo />
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary navigation" className="hidden h-full items-center gap-1 md:flex">
           {siteConfig.nav.map((item) => {
             const active = isActive(item.href);
             return (
@@ -40,24 +40,30 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`relative flex h-full items-center px-3.5 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-[#101828]/[0.05] text-[#101828]"
-                    : "text-[#475467] hover:bg-[#101828]/[0.03] hover:text-[#101828]"
+                    ? "text-[#0A0A0A]"
+                    : "text-[#525252] hover:text-[#0A0A0A]"
                 }`}
               >
                 {item.label}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-3.5 right-3.5 h-[2px] bg-[#0A0A0A]"
+                  />
+                )}
               </Link>
             );
           })}
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center md:flex">
           <button
             type="button"
             onClick={openBooking}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#101828] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-all hover:bg-[#1D2939] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#101828]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] bg-[#0A0A0A] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A0A0A]"
           >
             Let’s Talk
             <ArrowUpRight className="h-4 w-4 text-white/75" aria-hidden="true" />
@@ -71,7 +77,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#101828]/10 bg-white text-[#101828] md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#E5E5E5] bg-white text-[#0A0A0A] md:hidden"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -85,9 +91,9 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-[#101828]/8 bg-white px-6 pb-6 pt-4 shadow-lg md:hidden"
+          className="border-t border-[#E5E5E5] bg-white px-6 pb-6 pt-4 md:hidden"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+          <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#E5E5E5]">
             {siteConfig.nav.map((item) => {
               const active = isActive(item.href);
               return (
@@ -96,10 +102,8 @@ export function Navbar() {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${
-                    active
-                      ? "bg-[#F8F9FB] text-[#101828]"
-                      : "text-[#475467] hover:bg-[#F8F9FB] hover:text-[#101828]"
+                  className={`py-3 text-base font-medium transition-colors ${
+                    active ? "text-[#0A0A0A]" : "text-[#525252] hover:text-[#0A0A0A]"
                   }`}
                 >
                   {item.label}
@@ -107,14 +111,14 @@ export function Navbar() {
               );
             })}
           </nav>
-          <div className="mt-4 border-t border-[#101828]/8 pt-4">
+          <div className="mt-5">
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 openBooking();
               }}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#101828] px-4 py-3 text-sm font-medium text-white"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[2px] bg-[#0A0A0A] px-4 py-3 text-sm font-medium text-white"
             >
               Let’s Talk
               <ArrowUpRight className="h-4 w-4 text-white/75" aria-hidden="true" />

@@ -4,7 +4,7 @@ date: "2026-11-18"
 category: "Financial Systems"
 readTime: "6 min read"
 excerpt: "Disconnected spreadsheets and legacy tools create hidden drag as transaction volume grows. Here is how high-performing finance teams architect a lean, connected stack."
-author: "Valueforth Advisory"
+author: "Pacegro Advisory"
 ---
 
 Most growing companies don't hit a financial wall overnight. Instead, operational friction accumulates quietly—an extra spreadsheet to reconcile payment payouts, a manual export to track spend by department, a month-end close that drifts from day five to day twenty.

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { getAllInsights } from "@/lib/insights";
 import { CtaBand } from "@/components/CtaBand";
 
 export const metadata: Metadata = {
   title: "Insights",
   description:
-    "Practical frameworks and essays from Valueforth on financial operations, fractional CFO leadership, ERP systems, and AI business automation.",
+    "Practical frameworks and essays from Pacegro on financial operations, fractional CFO leadership, ERP systems, and AI business automation.",
 };
 
 export default function InsightsPage() {
@@ -15,54 +15,63 @@ export default function InsightsPage() {
 
   return (
     <>
-      <section className="border-b border-[#101828]/8 bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#087F5B]">
-            Insights
+      <section className="relative border-b border-[#E5E5E5] bg-white py-16 sm:py-24">
+        <div
+          aria-hidden="true"
+          className="bg-pg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,white_60%,transparent)]"
+        />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+            PACEGRO // INSIGHTS
           </p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-[#101828] sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-5xl">
             Perspectives on finance, systems, and sustainable growth.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#475467] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#525252] sm:text-lg">
             Actionable guides for founders, CEOs, and finance leaders modernizing
             their operations.
           </p>
         </div>
       </section>
 
-      <section className="py-16 sm:py-24">
+      <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
               <article
                 key={post.slug}
-                className="group flex flex-col justify-between rounded-2xl border border-[#101828]/10 bg-white p-7 transition-all hover:-translate-y-0.5 hover:border-[#101828]/20 hover:shadow-sm"
+                className="group relative flex flex-col justify-between bg-white p-8 transition-colors hover:bg-[#FAFAFA]"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#0A0A0A] transition-transform duration-200 group-hover:scale-x-100"
+                />
+
                 <div>
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="rounded-md bg-[#ECFDF5] px-2.5 py-1 font-medium text-[#087F5B]">
-                      {post.category}
-                    </span>
-                    <span className="text-[#667085]">{post.readTime}</span>
+                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em]">
+                    <span className="text-[#0A0A0A]">{post.category}</span>
+                    <span className="text-[#737373]">{post.readTime}</span>
                   </div>
 
-                  <h2 className="mt-5 font-display text-xl font-semibold leading-snug text-[#101828] transition-colors group-hover:text-[#087F5B]">
+                  <h2 className="mt-5 font-display text-xl font-semibold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#057A55]">
                     <Link href={`/insights/${post.slug}`}>{post.title}</Link>
                   </h2>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#667085]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#525252]">
                     {post.excerpt}
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[#101828]/8 pt-4 text-xs">
-                  <span className="text-[#667085]">{post.formattedDate}</span>
+                <div className="mt-8 flex items-center justify-between border-t border-[#E5E5E5] pt-4 text-xs">
+                  <span className="font-mono text-[11px] text-[#737373]">
+                    {post.formattedDate}
+                  </span>
                   <Link
                     href={`/insights/${post.slug}`}
-                    className="inline-flex items-center gap-1 font-medium text-[#101828] transition-colors group-hover:text-[#087F5B]"
+                    className="inline-flex items-center gap-1 font-medium text-[#0A0A0A] transition-colors group-hover:text-[#057A55]"
                   >
-                    Read article
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    Read
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </article>

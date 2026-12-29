@@ -44,43 +44,43 @@ export default async function InsightArticlePage({
 
   return (
     <>
-      <article className="py-14 sm:py-20">
+      <article className="bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-6">
           <Link
             href="/insights"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#667085] transition-colors hover:text-[#101828]"
+            className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-[#737373] transition-colors hover:text-[#0A0A0A]"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Insights
           </Link>
 
-          <header className="mt-8 border-b border-[#101828]/8 pb-8">
-            <div className="flex flex-wrap items-center gap-3 text-xs">
-              <span className="rounded-md bg-[#ECFDF5] px-2.5 py-1 font-medium text-[#087F5B]">
+          <header className="mt-8 border-b border-[#E5E5E5] pb-8">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
+              <span className="border border-[#0A0A0A] px-2.5 py-0.5 text-[#0A0A0A]">
                 {post.category}
               </span>
-              <span className="text-[#667085]">{post.formattedDate}</span>
-              <span className="text-[#101828]/20" aria-hidden="true">
-                ·
+              <span className="text-[#737373]">{post.formattedDate}</span>
+              <span className="text-[#D4D4D4]" aria-hidden="true">
+                /
               </span>
-              <span className="text-[#667085]">{post.readTime}</span>
+              <span className="text-[#737373]">{post.readTime}</span>
             </div>
 
-            <h1 className="mt-5 font-display text-3xl font-semibold tracking-tight text-[#101828] sm:text-4xl sm:leading-[1.15]">
+            <h1 className="mt-6 font-display text-3xl font-semibold tracking-[-0.03em] text-[#0A0A0A] sm:text-4xl sm:leading-[1.12]">
               {post.title}
             </h1>
 
-            <p className="mt-4 text-base leading-relaxed text-[#475467] sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-[#525252] sm:text-lg">
               {post.excerpt}
             </p>
 
-            <p className="mt-5 text-xs font-medium text-[#667085]">
-              By <span className="text-[#101828]">{post.author}</span>
+            <p className="mt-5 font-mono text-xs text-[#737373]">
+              BY <span className="text-[#0A0A0A]">{post.author.toUpperCase()}</span>
             </p>
           </header>
 
           <div
-            className="vf-prose mt-10"
+            className="pg-prose mt-10"
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
         </div>
@@ -88,7 +88,7 @@ export default async function InsightArticlePage({
 
       <CtaBand
         heading="Putting these ideas into practice?"
-        description="Schedule a consultation with Valueforth to evaluate your financial systems, reporting cadence, and automation roadmap."
+        description="Schedule a consultation with Pacegro to evaluate your financial systems, reporting cadence, and automation roadmap."
       />
     </>
   );

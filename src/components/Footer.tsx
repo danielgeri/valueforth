@@ -12,39 +12,39 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[#101828]/8 bg-white">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+    <footer className="border-t border-[#1F1F1F] bg-[#0A0A0A] text-white">
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
         <div className="grid gap-12 md:grid-cols-12">
           {/* Brand column */}
           <div className="md:col-span-5">
-            <Link href="/" aria-label="Valueforth Home">
-              <Logo />
+            <Link href="/" aria-label="PACEGRO Home" className="inline-block">
+              <Logo inverted />
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#667085]">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
               Financial advisory and technology consulting built to help modern
               businesses strengthen financial performance, streamline
-              operations, and grow sustainably.
+              operations, and achieve sustainable growth.
             </p>
-            <div className="mt-5 flex items-center gap-2 text-xs font-medium tracking-wide text-[#475467]">
+            <div className="mt-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">
               <span>Finance</span>
-              <span className="h-1 w-1 rounded-full bg-[#087F5B]" aria-hidden="true" />
+              <span className="h-1 w-1 rounded-full bg-[#057A55]" aria-hidden="true" />
               <span>Technology</span>
-              <span className="h-1 w-1 rounded-full bg-[#087F5B]" aria-hidden="true" />
+              <span className="h-1 w-1 rounded-full bg-[#057A55]" aria-hidden="true" />
               <span>Growth</span>
             </div>
           </div>
 
           {/* Navigation column */}
           <div className="md:col-span-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#101828]">
-              Company
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
+              Firm
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#667085]">
+            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               {siteConfig.nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="transition-colors hover:text-[#101828]"
+                    className="transition-colors hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -55,14 +55,14 @@ export function Footer() {
 
           {/* Services column */}
           <div className="md:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#101828]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
               Capabilities
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#667085]">
+            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li>
                 <Link
                   href="/services#accounting-financial-operations"
-                  className="transition-colors hover:text-[#101828]"
+                  className="transition-colors hover:text-white"
                 >
                   Accounting & Financial Ops
                 </Link>
@@ -70,7 +70,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/services#fractional-cfo-advisory"
-                  className="transition-colors hover:text-[#101828]"
+                  className="transition-colors hover:text-white"
                 >
                   Fractional CFO & Advisory
                 </Link>
@@ -78,7 +78,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/services#financial-systems-implementation"
-                  className="transition-colors hover:text-[#101828]"
+                  className="transition-colors hover:text-white"
                 >
                   Financial Systems & ERP
                 </Link>
@@ -86,7 +86,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/services#ai-business-automation"
-                  className="transition-colors hover:text-[#101828]"
+                  className="transition-colors hover:text-white"
                 >
                   AI & Business Automation
                 </Link>
@@ -94,7 +94,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/services#financial-planning-analysis"
-                  className="transition-colors hover:text-[#101828]"
+                  className="transition-colors hover:text-white"
                 >
                   FP&A & Performance Dashboards
                 </Link>
@@ -104,15 +104,15 @@ export function Footer() {
 
           {/* Connect column */}
           <div className="md:col-span-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#101828]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/45">
               Connect
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#667085]">
+            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li>
                 <button
                   type="button"
                   onClick={openBooking}
-                  className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#087F5B] transition-colors hover:text-[#066347]"
+                  className="inline-flex cursor-pointer items-center gap-1 font-medium text-white transition-colors hover:text-[#34D399]"
                 >
                   Schedule a Call
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -121,7 +121,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${siteConfig.contactEmail}`}
-                  className="transition-colors hover:text-[#101828]"
+                  className="transition-colors hover:text-white"
                 >
                   {siteConfig.contactEmail}
                 </a>
@@ -131,7 +131,7 @@ export function Footer() {
                   href={siteConfig.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[#101828]"
+                  className="transition-colors hover:text-white"
                 >
                   LinkedIn
                 </a>
@@ -140,8 +140,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#101828]/8 pt-6 text-xs text-[#667085] sm:flex-row sm:items-center">
-          <p>© {currentYear} {siteConfig.name}. All rights reserved.</p>
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[11px] tracking-[0.06em] text-white/45 sm:flex-row sm:items-center">
+          <p>© {currentYear} {siteConfig.wordmark}. ALL RIGHTS RESERVED.</p>
           <p>{siteConfig.location}</p>
         </div>
       </div>

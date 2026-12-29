@@ -54,7 +54,7 @@ export function getAllInsights(): InsightPostMeta[] {
       category: String(data.category || "Advisory"),
       readTime: String(data.readTime || "5 min read"),
       excerpt: String(data.excerpt || ""),
-      author: String(data.author || "Valueforth Advisory"),
+      author: String(data.author || "Pacegro Advisory"),
     };
   });
 
@@ -78,7 +78,7 @@ export function getInsightBySlug(slug: string): InsightPost | null {
     category: String(data.category || "Advisory"),
     readTime: String(data.readTime || "5 min read"),
     excerpt: String(data.excerpt || ""),
-    author: String(data.author || "Valueforth Advisory"),
+    author: String(data.author || "Pacegro Advisory"),
     contentHtml,
   };
 }

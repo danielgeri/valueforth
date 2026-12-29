@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CheckCircle2 } from "lucide-react";
+import { Check } from "lucide-react";
 import { servicesData } from "@/data/content";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { ConsultationButton } from "@/components/ConsultationButton";
@@ -8,70 +8,74 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore Valueforth's six core capabilities across Accounting Operations, Fractional CFO Advisory, Financial Systems, AI Automation, FP&A, and Growth Strategy.",
+    "Explore Pacegro's six core capabilities across Accounting Operations, Fractional CFO Advisory, Financial Systems, AI Automation, FP&A, and Growth Strategy.",
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <section className="border-b border-[#101828]/8 bg-white py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#087F5B]">
-            Services
+      <section className="relative border-b border-[#E5E5E5] bg-white py-16 sm:py-24">
+        <div
+          aria-hidden="true"
+          className="bg-pg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,white_60%,transparent)]"
+        />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#737373]">
+            PACEGRO // SERVICES
           </p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-[#101828] sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] text-[#0A0A0A] sm:text-5xl">
             Built for the next stage of your business.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#475467] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#525252] sm:text-lg">
             Whether you need rock-solid monthly accounting, senior CFO
             leadership, a modernized ERP stack, or practical AI automation, our
             modular engagements adapt to your stage of growth.
           </p>
           <div className="mt-8 flex flex-wrap gap-2">
-            {servicesData.map((service) => (
+            {servicesData.map((service, idx) => (
               <a
                 key={service.id}
                 href={`#${service.id}`}
-                className="rounded-full border border-[#101828]/10 bg-[#F8F9FB] px-3.5 py-1.5 text-xs font-medium text-[#475467] transition-colors hover:border-[#101828]/25 hover:text-[#101828]"
+                className="border border-[#E5E5E5] bg-white px-3.5 py-1.5 font-mono text-[11px] text-[#525252] transition-colors hover:border-[#0A0A0A] hover:text-[#0A0A0A]"
               >
-                {service.title}
+                0{idx + 1} · {service.title}
               </a>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl space-y-8 px-6">
+      <section className="bg-[#F6F6F7] py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl space-y-6 px-6">
           {servicesData.map((service, index) => (
             <article
               key={service.id}
               id={service.id}
-              className="scroll-mt-24 rounded-2xl border border-[#101828]/10 bg-white p-7 sm:p-10"
+              className="scroll-mt-24 border border-[#E5E5E5] bg-white p-7 sm:p-10"
             >
               <div className="grid gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                   <div className="flex items-center gap-3">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#101828]/10 bg-[#F8F9FB] text-[#101828]">
-                      <ServiceIcon name={service.icon} className="h-5 w-5" />
+                    <div className="inline-flex h-10 w-10 items-center justify-center border border-[#0A0A0A] bg-[#0A0A0A] text-white">
+                      <ServiceIcon name={service.icon} className="h-4 w-4" />
                     </div>
-                    <span className="rounded-md bg-[#ECFDF5] px-2.5 py-1 text-xs font-medium text-[#087F5B]">
-                      0{index + 1} · {service.category}
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#525252]">
+                      0{index + 1} {"//"} {service.category}
                     </span>
                   </div>
 
-                  <h2 className="mt-5 font-display text-2xl font-semibold text-[#101828] sm:text-[1.75rem]">
+                  <h2 className="mt-6 font-display text-2xl font-semibold text-[#0A0A0A] sm:text-[1.75rem]">
                     {service.title}
                   </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-[#475467] sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-[#525252] sm:text-base">
                     {service.overview}
                   </p>
 
-                  <div className="mt-6 rounded-xl border border-[#101828]/8 bg-[#F8F9FB] p-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#667085]">
+                  <div className="mt-6 border-l-2 border-[#0A0A0A] bg-[#FAFAFA] px-4 py-3.5">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#737373]">
                       Ideal For
                     </p>
-                    <p className="mt-1.5 text-sm text-[#101828]">
+                    <p className="mt-1 text-sm text-[#0A0A0A]">
                       {service.idealFor}
                     </p>
                   </div>
@@ -83,19 +87,19 @@ export default function ServicesPage() {
                   </div>
                 </div>
 
-                <div className="grid gap-6 sm:grid-cols-2 lg:col-span-7">
-                  <div className="rounded-xl border border-[#101828]/8 bg-[#F8F9FB]/60 p-6">
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#101828]">
+                <div className="grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] sm:grid-cols-2 lg:col-span-7">
+                  <div className="bg-[#FAFAFA] p-6">
+                    <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0A0A0A]">
                       Core Deliverables
                     </h3>
                     <ul className="mt-4 space-y-3">
                       {service.deliverables.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[#475467]"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[#525252]"
                         >
-                          <CheckCircle2
-                            className="mt-0.5 h-4 w-4 shrink-0 text-[#087F5B]"
+                          <Check
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#057A55]"
                             aria-hidden="true"
                           />
                           <span>{item}</span>
@@ -104,18 +108,18 @@ export default function ServicesPage() {
                     </ul>
                   </div>
 
-                  <div className="rounded-xl border border-[#101828]/8 bg-[#F8F9FB]/60 p-6">
-                    <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#101828]">
+                  <div className="bg-[#FAFAFA] p-6">
+                    <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0A0A0A]">
                       Business Outcomes
                     </h3>
                     <ul className="mt-4 space-y-3">
                       {service.outcomes.map((outcome) => (
                         <li
                           key={outcome}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[#475467]"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[#525252]"
                         >
                           <span
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#101828]"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#0A0A0A]"
                             aria-hidden="true"
                           />
                           <span>{outcome}</span>

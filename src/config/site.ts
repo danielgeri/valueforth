@@ -1,26 +1,27 @@
 export const siteConfig = {
-  name: "Valueforth",
+  name: "Pacegro",
+  wordmark: "PACEGRO",
   tagline: "Move your business forward.",
   pillars: ["Finance", "Technology", "Growth"] as const,
   description:
-    "Valueforth is a forward-thinking financial advisory and technology consulting firm that helps businesses improve financial performance, streamline operations, implement technology, and achieve sustainable growth.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://valueforth.geri.io",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@valueforth.geri.io",
+    "Pacegro is a forward-thinking financial advisory and technology consulting firm that helps businesses improve financial performance, streamline operations, implement technology, and achieve sustainable growth.",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://pacegro.geri.io",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@pacegro.geri.io",
   location: "United States · Serving Growth-Minded Businesses Nationwide",
 
   // Third-party zero-backend integrations (swap via env vars or directly here)
   booking: {
     provider: "Cal.com" as const,
     /**
-     * Set NEXT_PUBLIC_CAL_URL (e.g. "https://cal.com/valueforth/consultation")
+     * Set NEXT_PUBLIC_CAL_URL (e.g. "https://cal.com/pacegro/consultation")
      * or replace the empty string below once your Cal.com or Calendly link is live.
      */
     url: process.env.NEXT_PUBLIC_CAL_URL || "",
     embedEnabled: Boolean(process.env.NEXT_PUBLIC_CAL_URL),
-    fallbackCalExample: "https://cal.com/valueforth/consultation",
+    fallbackCalExample: "https://cal.com/pacegro/consultation",
     sessionTitle: "30-Minute Executive Discovery Call",
     sessionDetails: [
-      "Review your current financial stack, reporting cadence, and bottlenecks",
+      "Review your current financial stack, reporting cadence, and operational bottlenecks",
       "Identify high-leverage opportunities across advisory, ERP, and AI automation",
       "Leave with a clear, no-obligation outline of next steps and engagement options",
     ],
